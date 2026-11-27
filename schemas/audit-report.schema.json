@@ -1,0 +1,336 @@
+{
+  "$defs": {
+    "Category": {
+      "enum": [
+        "structure",
+        "alignment",
+        "contradiction",
+        "ambiguity",
+        "verifiability",
+        "false_positive_risk",
+        "false_negative_risk"
+      ],
+      "title": "Category",
+      "type": "string"
+    },
+    "Confidence": {
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ],
+      "title": "Confidence",
+      "type": "string"
+    },
+    "CoverageRow": {
+      "additionalProperties": false,
+      "properties": {
+        "explicit": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Explicit",
+          "type": "array"
+        },
+        "inferred": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Inferred",
+          "type": "array"
+        },
+        "level": {
+          "$ref": "#/$defs/RequirementLevel"
+        },
+        "negative": {
+          "title": "Negative",
+          "type": "boolean"
+        },
+        "requirement_id": {
+          "title": "Requirement Id",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/RequirementSource"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "requirement_id",
+        "text",
+        "level",
+        "source",
+        "negative",
+        "explicit",
+        "inferred"
+      ],
+      "title": "CoverageRow",
+      "type": "object"
+    },
+    "CriterionKind": {
+      "enum": [
+        "required",
+        "bonus",
+        "penalty"
+      ],
+      "title": "CriterionKind",
+      "type": "string"
+    },
+    "CriterionProfile": {
+      "additionalProperties": false,
+      "properties": {
+        "anchors": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Anchors",
+          "type": "array"
+        },
+        "criterion_id": {
+          "title": "Criterion Id",
+          "type": "string"
+        },
+        "gating": {
+          "title": "Gating",
+          "type": "boolean"
+        },
+        "kind": {
+          "$ref": "#/$defs/CriterionKind"
+        },
+        "points": {
+          "title": "Points",
+          "type": "number"
+        },
+        "superficial": {
+          "default": false,
+          "title": "Superficial",
+          "type": "boolean"
+        },
+        "verifiability": {
+          "$ref": "#/$defs/Verifiability"
+        }
+      },
+      "required": [
+        "criterion_id",
+        "kind",
+        "points",
+        "gating",
+        "verifiability",
+        "anchors"
+      ],
+      "title": "CriterionProfile",
+      "type": "object"
+    },
+    "Finding": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "$ref": "#/$defs/Category"
+        },
+        "confidence": {
+          "$ref": "#/$defs/Confidence"
+        },
+        "evidence": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "explanation": {
+          "description": "Why it matters for grading.",
+          "title": "Explanation",
+          "type": "string"
+        },
+        "fingerprint": {
+          "description": "Stable identity used by human review. It changes when the evidence changes,\nso a review decision never silently carries over to a different problem.",
+          "readOnly": true,
+          "title": "Fingerprint",
+          "type": "string"
+        },
+        "locations": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Locations",
+          "type": "array"
+        },
+        "message": {
+          "description": "What was found, specific to this rubric.",
+          "title": "Message",
+          "type": "string"
+        },
+        "rule_id": {
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "severity": {
+          "$ref": "#/$defs/Severity"
+        },
+        "source": {
+          "$ref": "#/$defs/FindingSource",
+          "default": "deterministic"
+        },
+        "suggestion": {
+          "description": "How to fix it.",
+          "title": "Suggestion",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "rule_id",
+        "category",
+        "severity",
+        "confidence",
+        "title",
+        "message",
+        "explanation",
+        "suggestion",
+        "fingerprint"
+      ],
+      "title": "Finding",
+      "type": "object"
+    },
+    "FindingSource": {
+      "enum": [
+        "deterministic",
+        "advisory"
+      ],
+      "title": "FindingSource",
+      "type": "string"
+    },
+    "RequirementLevel": {
+      "enum": [
+        "must",
+        "should",
+        "may"
+      ],
+      "title": "RequirementLevel",
+      "type": "string"
+    },
+    "RequirementSource": {
+      "enum": [
+        "given",
+        "extracted"
+      ],
+      "title": "RequirementSource",
+      "type": "string"
+    },
+    "Severity": {
+      "enum": [
+        "critical",
+        "error",
+        "warning",
+        "info"
+      ],
+      "title": "Severity",
+      "type": "string"
+    },
+    "Verdict": {
+      "enum": [
+        "pass",
+        "needs_review",
+        "fail"
+      ],
+      "title": "Verdict",
+      "type": "string"
+    },
+    "Verifiability": {
+      "enum": [
+        "automated",
+        "checkable",
+        "judgment"
+      ],
+      "title": "Verifiability",
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "advisory_errors": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Advisory Errors",
+      "type": "array"
+    },
+    "advisory_findings": {
+      "items": {
+        "$ref": "#/$defs/Finding"
+      },
+      "title": "Advisory Findings",
+      "type": "array"
+    },
+    "counts": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "propertyNames": {
+        "$ref": "#/$defs/Severity"
+      },
+      "title": "Counts",
+      "type": "object"
+    },
+    "coverage": {
+      "items": {
+        "$ref": "#/$defs/CoverageRow"
+      },
+      "title": "Coverage",
+      "type": "array"
+    },
+    "criteria": {
+      "items": {
+        "$ref": "#/$defs/CriterionProfile"
+      },
+      "title": "Criteria",
+      "type": "array"
+    },
+    "findings": {
+      "items": {
+        "$ref": "#/$defs/Finding"
+      },
+      "title": "Findings",
+      "type": "array"
+    },
+    "rubric_id": {
+      "title": "Rubric Id",
+      "type": "string"
+    },
+    "task_id": {
+      "title": "Task Id",
+      "type": "string"
+    },
+    "tool": {
+      "default": "rubricguard",
+      "title": "Tool",
+      "type": "string"
+    },
+    "tool_version": {
+      "title": "Tool Version",
+      "type": "string"
+    },
+    "verdict": {
+      "$ref": "#/$defs/Verdict"
+    }
+  },
+  "required": [
+    "tool_version",
+    "task_id",
+    "rubric_id",
+    "verdict",
+    "counts",
+    "findings"
+  ],
+  "title": "AuditReport",
+  "type": "object"
+}

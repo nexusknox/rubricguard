@@ -94,7 +94,7 @@ def test_test_ids_accept_pytest_node_ids(bundle_data: dict[str, Any]) -> None:
 def test_committed_schema_matches_models(filename: str) -> None:
     committed = (SCHEMA_DIR / filename).read_text(encoding="utf-8")
     assert committed == render_schema(SCHEMA_MODELS[filename]), (
-        'schema drift: regenerate with rubricguard.schemas.export_schemas(Path("schemas"))'
+        "schema drift: run `rubricguard schema --out schemas`"
     )
 
 
