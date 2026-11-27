@@ -105,6 +105,23 @@ def test_prohibition_without_a_penalty(bundle_data: dict[str, Any]) -> None:
     assert "RG-FPR-004" not in rule_ids(_run(bundle_data))
 
 
+def test_rewarding_criterion_with_shared_nouns_does_not_enforce_a_prohibition(
+    bundle_data: dict[str, Any],
+) -> None:
+    # Regression: a criterion rewarding "a registered address receives an email" was
+    # counted as enforcing "do not reveal whether an email address is registered".
+    bundle_data["task"]["prohibited"] = ["Revealing whether an email address is registered"]
+    bundle_data["rubric"]["criteria"][0]["text"] = (
+        "A registered address receives an email containing `a-b`"
+    )
+    assert "RG-FPR-004" in rule_ids(_run(bundle_data))
+
+    bundle_data["rubric"]["criteria"][0]["text"] = (
+        "Never reveals whether an email address is registered; returns `a-b`"
+    )
+    assert "RG-FPR-004" not in rule_ids(_run(bundle_data))
+
+
 def _four_musts(threshold: float) -> dict[str, Any]:
     reqs = [{"id": f"R{i}", "text": f"Requirement number {i}"} for i in range(1, 5)]
     crits = [

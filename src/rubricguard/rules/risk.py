@@ -6,6 +6,7 @@ import re
 
 from rubricguard import catalog
 from rubricguard.bundle import Criterion, CriterionKind, Outcome, RequirementLevel
+from rubricguard.claims import polarity_terms
 from rubricguard.context import AuditContext, fmt_points
 from rubricguard.coverage import criterion_terms
 from rubricguard.findings import Confidence, Finding, Severity
@@ -106,7 +107,10 @@ def _unpunished_prohibitions(ctx: AuditContext) -> list[Finding]:
     out = []
     for i, item in enumerate(ctx.bundle.task.prohibited, start=1):
         p_terms = terms(item)
-        if any(overlap(p_terms, criterion_terms(c)) >= PROHIBITION_MATCH for c in ctx.criteria):
+        if any(
+            _enforces_absence(c) and overlap(p_terms, criterion_terms(c)) >= PROHIBITION_MATCH
+            for c in ctx.criteria
+        ):
             continue
         out.append(
             catalog.FPR_UNPUNISHED_PROHIBITION.finding(
@@ -118,6 +122,13 @@ def _unpunished_prohibitions(ctx: AuditContext) -> list[Finding]:
             )
         )
     return out
+
+
+def _enforces_absence(c: Criterion) -> bool:
+    """Only a penalty, or a criterion that requires the behaviour's absence ('never logs
+    tokens'), can enforce a prohibition. A criterion that rewards something merely
+    mentioning the same nouns does not."""
+    return c.kind is PENALTY or not polarity_terms(criterion_text(c))[0]
 
 
 def _must_not_gating(ctx: AuditContext) -> list[Finding]:
