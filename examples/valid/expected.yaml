@@ -1,0 +1,5 @@
+# A sound rubric must audit clean: this example is the false-alarm check.
+verdict: pass
+max_findings: 0
+must_fire: []
+must_not_fire: [RG-]

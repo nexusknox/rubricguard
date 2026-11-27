@@ -1,0 +1,82 @@
+# A well-constructed rubric: every requirement is linked, core behaviour is gated
+# by protected tests, and the reference solution's test results are included.
+version: 1
+task:
+  id: rate-limiter
+  title: Per-client token-bucket rate limiter
+  description: |
+    Implement RateLimiter.allow(client_id) for an HTTP API using a token bucket.
+    - The limiter must allow at most 10 requests per second per client.
+    - Request 11 within the same second must be rejected with HTTP 429 and a Retry-After header.
+    - Limits must be tracked per client so one client cannot exhaust another client's budget.
+    - allow must remain correct under concurrent calls.
+    - The limiter should expose remaining(client_id) returning the tokens left.
+    - You may use any in-memory data structure.
+    - Never sleep inside allow.
+  requirements:
+    - {id: R1, text: "Allow at most 10 requests per second per client"}
+    - {id: R2, text: "Reject request 11 within the same second with HTTP 429 and a Retry-After header"}
+    - {id: R3, text: "Track limits per client so one client cannot exhaust another client's budget"}
+    - {id: R4, text: "allow remains correct under concurrent calls"}
+    - {id: R5, text: "Expose remaining(client_id) returning the tokens left", level: should}
+    - {id: R6, text: "Use any in-memory data structure", level: may}
+  prohibited:
+    - Sleeping inside allow
+rubric:
+  id: rate-limiter-v3
+  title: Rate limiter grading rubric
+  total_points: 100
+  pass_threshold: 80
+  criteria:
+    - id: C1
+      text: The 11th call to `allow` within one second returns `False` and the HTTP layer responds `429` with a `Retry-After` header
+      points: 25
+      gating: true
+      covers: [R1, R2]
+      verification: {method: automated, tests: [tests/test_rate_limiter.py::test_burst_of_11_rejects_last]}
+    - id: C2
+      text: After client `a` exhausts its budget, `allow("b")` still returns `True`
+      points: 20
+      gating: true
+      covers: [R3]
+      verification: {method: automated, tests: [tests/test_rate_limiter.py::test_clients_are_isolated]}
+    - id: C3
+      text: With 50 threads calling `allow("a")` concurrently, exactly 10 calls return `True` in the first second
+      points: 20
+      gating: true
+      covers: [R4]
+      verification: {method: automated, tests: [tests/test_rate_limiter.py::test_concurrent_calls_never_exceed_limit]}
+    - id: C4
+      text: One second after exhausting the bucket, `allow("a")` returns `True` again
+      points: 15
+      covers: [R1]
+      verification: {method: automated, tests: [tests/test_rate_limiter.py::test_refill_after_one_second]}
+    - id: C5
+      text: "`remaining(\"a\")` returns `7` after three allowed calls"
+      points: 10
+      covers: [R5]
+      verification: {method: automated, tests: [tests/test_rate_limiter.py::test_remaining]}
+    - id: C6
+      text: The `Retry-After` value equals the whole seconds until the next token, rounded up
+      points: 10
+      covers: [R2]
+      verification: {method: manual}
+      pass_condition: For a bucket emptied at t=0.2 s, the header value is `1`
+    - id: P1
+      text: Calls `time.sleep` inside `allow`
+      points: 10
+      kind: penalty
+      verification: {method: automated, tests: [tests/test_rate_limiter.py::test_allow_never_sleeps]}
+reference:
+  expected_behaviour: Token bucket of capacity 10 refilled at 10 tokens/second per client, guarded by a lock.
+  criterion_outcomes: {C6: pass}
+  test_results: reference-results.xml
+tests:
+  protected: true
+  inventory:
+    - {id: tests/test_rate_limiter.py::test_burst_of_11_rejects_last, covers: [R1, R2]}
+    - {id: tests/test_rate_limiter.py::test_clients_are_isolated, covers: [R3]}
+    - {id: tests/test_rate_limiter.py::test_concurrent_calls_never_exceed_limit, covers: [R4]}
+    - {id: tests/test_rate_limiter.py::test_refill_after_one_second, covers: [R1]}
+    - {id: tests/test_rate_limiter.py::test_remaining, covers: [R5]}
+    - {id: tests/test_rate_limiter.py::test_allow_never_sleeps}

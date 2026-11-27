@@ -1,0 +1,8 @@
+verdict: fail
+must_fire:
+  - RG-AMB-001   # user-friendly, clearly, appropriately, clean, best practices
+  - RG-AMB-002   # "such as ... etc."
+  - RG-AMB-003   # "and/or"
+  - RG-AMB-004   # "faster" with no baseline
+  - RG-VER-005   # every point depends on grader judgement
+must_not_fire: [RG-CON, RG-ALN-001, RG-STR, RG-FNR]

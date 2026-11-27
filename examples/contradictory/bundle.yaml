@@ -1,0 +1,29 @@
+# Criteria that disagree with the task and with each other.
+version: 1
+task:
+  id: invoice-import
+  title: CSV invoice import
+  description: |
+    Write import_invoices(path) that loads a CSV of invoice lines into the ledger.
+    - Rows with negative amounts must be rejected.
+    - Uploaded files must be at most 5 MB.
+    - A 10k-row file must import within 2 seconds.
+    - Each rejected row must be reported with its line number.
+  requirements:
+    - {id: R1, text: "Reject rows with negative amounts"}
+    - {id: R2, text: "Uploaded files must be at most 5 MB"}
+    - {id: R3, text: "Import a 10k-row file within 2 seconds"}
+    - {id: R4, text: "Report each rejected row with its line number"}
+rubric:
+  id: invoice-import-v2
+  total_points: 100
+  pass_threshold: 70
+  criteria:
+    - {id: C1, text: "Accepts rows with negative amounts as credit notes", points: 25, covers: [R1]}
+    - {id: C2, text: "Accepts uploaded files of at least 10 MB", points: 20, covers: [R2]}
+    - {id: C3, text: "Imports the 10k-row sample in under 2 seconds", points: 20, covers: [R3]}
+    - {id: C4, text: "Importing the 10k-row sample takes at least 5 seconds so the progress bar is visible", points: 15, covers: [R3]}
+    - {id: C5, text: "The error report lists the line number of each rejected row", points: 20, covers: [R4], gating: true}
+reference:
+  expected_behaviour: Rejects negative amounts, rejects files over 5 MB, imports 10k rows in about 0.8 s.
+  criterion_outcomes: {C1: fail, C2: fail, C3: pass, C4: fail, C5: pass}

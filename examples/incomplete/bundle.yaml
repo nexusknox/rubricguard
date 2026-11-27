@@ -1,0 +1,27 @@
+# Requirements exist in the task but nothing in the rubric checks them.
+version: 1
+task:
+  id: password-reset
+  title: Password reset endpoint
+  description: |
+    Build POST /password-reset for an existing Flask app.
+    - It must email a single-use reset link to registered addresses.
+    - Reset tokens must expire after 30 minutes.
+    - Tokens must be stored hashed, never in plain text.
+    - The response must be identical whether or not the email is registered.
+    - Requests should be rate limited per IP address.
+  requirements:
+    - {id: R1, text: "Email a single-use reset link to registered addresses"}
+    - {id: R2, text: "Reset tokens expire after 30 minutes"}
+    - {id: R3, text: "Response is identical whether or not the email is registered"}
+    - {id: R4, text: "Rate limit requests per IP address", level: should}
+  prohibited:
+    - Revealing whether an email address is registered
+rubric:
+  id: password-reset-v1
+  total_points: 100
+  pass_threshold: 60
+  criteria:
+    - {id: C1, text: "A registered address receives an email containing a reset link", points: 40, covers: [R1]}
+    - {id: C2, text: "Opening the same link a second time returns `410 Gone`", points: 30, covers: [R1]}
+    - {id: C3, text: "The 6th request in one minute from one IP returns `429`", points: 30, covers: [R4]}

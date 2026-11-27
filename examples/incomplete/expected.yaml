@@ -1,0 +1,6 @@
+verdict: fail
+must_fire:
+  - RG-ALN-001   # R2 (token expiry) and R3 (no account enumeration) are not assessed
+  - RG-ALN-005   # "tokens must be stored hashed" is in the description but not the list
+  - RG-FPR-004   # revealing registration status is prohibited but never penalised
+must_not_fire: [RG-CON, RG-AMB, RG-FNR, RG-STR]

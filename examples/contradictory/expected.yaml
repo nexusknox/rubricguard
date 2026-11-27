@@ -1,0 +1,8 @@
+verdict: fail
+must_fire:
+  - RG-CON-001   # C3 (< 2 s) vs C4 (>= 5 s)
+  - RG-CON-002   # C2 (>= 10 MB) vs R2 (<= 5 MB), C4 vs R3
+  - RG-CON-004   # C1 accepts negative amounts that R1 says to reject
+  - RG-FNR-001   # the reference solution fails C1, C2 and C4
+  - RG-FNR-002   # ...so it cannot reach the pass threshold
+must_not_fire: [RG-AMB, RG-STR, RG-FPR-001]

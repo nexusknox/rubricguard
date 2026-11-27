@@ -1,0 +1,6 @@
+verdict: fail
+must_fire:
+  - RG-FPR-001   # 70 surface points reach the 70-point threshold; nothing gates behaviour
+  - RG-FPR-003   # "All tests pass" while the solver can edit the tests
+  - RG-ALN-001   # "must not modify the input list" is never checked
+must_not_fire: [RG-CON, RG-AMB, RG-FNR]

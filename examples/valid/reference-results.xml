@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hand-written fixture in pytest's JUnit XML format, standing in for the output of
+     pytest's junitxml option run against a reference solution. RubricGuard reads it;
+     it does not run tests. It is not the result of a real test run. -->
+<testsuites>
+  <testsuite name="pytest" tests="6" failures="0" errors="0" skipped="0">
+    <testcase classname="tests.test_rate_limiter" name="test_burst_of_11_rejects_last" time="0.004"/>
+    <testcase classname="tests.test_rate_limiter" name="test_clients_are_isolated" time="0.002"/>
+    <testcase classname="tests.test_rate_limiter" name="test_concurrent_calls_never_exceed_limit" time="0.131"/>
+    <testcase classname="tests.test_rate_limiter" name="test_refill_after_one_second" time="1.003"/>
+    <testcase classname="tests.test_rate_limiter" name="test_remaining" time="0.001"/>
+    <testcase classname="tests.test_rate_limiter" name="test_allow_never_sleeps" time="0.002"/>
+  </testsuite>
+</testsuites>

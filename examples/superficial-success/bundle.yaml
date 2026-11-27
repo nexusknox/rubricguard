@@ -1,0 +1,35 @@
+# Most points reward things a non-working solution can have.
+version: 1
+task:
+  id: merge-intervals
+  title: Merge overlapping intervals
+  description: |
+    Implement merge_intervals(intervals) for a list of closed [start, end] integer intervals.
+    - It must merge intervals that overlap or touch.
+    - It must return the merged intervals sorted by start.
+    - It must not modify the input list.
+  requirements:
+    - {id: R1, text: "Merge intervals that overlap or touch"}
+    - {id: R2, text: "Return the merged intervals sorted by start"}
+    - {id: R3, text: "Must not modify the input list"}
+rubric:
+  id: merge-intervals-v1
+  total_points: 100
+  pass_threshold: 70
+  criteria:
+    - {id: C1, text: "Code runs without errors", points: 20, covers: [R1]}
+    - {id: C2, text: "Function `merge_intervals` is defined", points: 15, covers: [R1]}
+    - {id: C3, text: "Includes docstrings and type hints", points: 10, covers: [R2]}
+    - id: C4
+      text: All tests pass
+      points: 25
+      covers: [R1, R2]
+      verification: {method: automated, tests: [tests/test_merge.py::test_examples]}
+    - {id: C5, text: "Returns `[[1,6],[8,10]]` for `[[1,3],[2,6],[8,10]]`", points: 30, covers: [R1, R2]}
+reference:
+  expected_behaviour: Sorts a copy by start and merges in one pass.
+  test_results: reference-results.xml
+tests:
+  protected: false
+  inventory:
+    - {id: tests/test_merge.py::test_examples, covers: [R1, R2]}

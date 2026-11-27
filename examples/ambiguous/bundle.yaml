@@ -1,0 +1,18 @@
+# Criteria graders will interpret differently. The rubric is kept in Markdown.
+version: 1
+task:
+  id: log-summary
+  title: Log summarizer CLI
+  description: |
+    Write a CLI named logsum that reads an application log file and prints a summary.
+    - It must count log lines per level (ERROR, WARN, INFO).
+    - It must list the 5 most frequent error messages with their counts.
+    - It should accept the log path as its only positional argument.
+    - It may support a --json flag.
+  requirements:
+    - {id: R1, text: "Count log lines per level (ERROR, WARN, INFO)"}
+    - {id: R2, text: "List the 5 most frequent error messages with their counts"}
+    - {id: R3, text: "Accept the log path as the only positional argument", level: should}
+    - {id: R4, text: "Support a --json flag", level: may}
+rubric:
+  markdown: rubric.md
