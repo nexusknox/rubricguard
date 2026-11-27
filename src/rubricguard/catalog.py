@@ -322,3 +322,98 @@ VER_UNUSED_TEST = _rule(
     "The test runs but no criterion depends on it, so its result cannot affect the grade.",
     "Link it from the criterion it checks, or remove it from the inventory.",
 )
+
+
+FP = Category.FALSE_POSITIVE_RISK
+
+FPR_SUPERFICIAL_PASS = _rule(
+    "RG-FPR-001",
+    FP,
+    "A superficial solution can pass",
+    "The points available from surface-level criteria (it compiles, a file exists, tests "
+    "pass) reach the pass threshold, and no gating criterion checks real behaviour. A "
+    "solution that does not solve the task can pass.",
+    "Make a behaviour-checking criterion gating, or move points from surface criteria to "
+    "criteria that check outputs for given inputs.",
+)
+FPR_SUPERFICIAL_SHARE = _rule(
+    "RG-FPR-002",
+    FP,
+    "Large share of points for surface checks",
+    "A large share of the score rewards things a non-working solution can have, so weak "
+    "submissions score close to strong ones.",
+    "Reduce surface criteria to a small share, or make them gating with 0 points.",
+)
+FPR_EDITABLE_TESTS = _rule(
+    "RG-FPR-003",
+    FP,
+    "'Tests pass' with tests the solver can change",
+    "If the solver can edit or delete the tests, 'tests pass' can be achieved by weakening "
+    "the tests instead of fixing the code.",
+    "Run hidden or locked tests (set tests.protected: true) and link the specific tests.",
+)
+FPR_UNPUNISHED_PROHIBITION = _rule(
+    "RG-FPR-004",
+    FP,
+    "Prohibited behaviour is not penalised",
+    "The task forbids this behaviour, but no criterion checks for it, so a solution that "
+    "does it loses nothing.",
+    "Add a penalty or gating criterion that checks for the prohibited behaviour.",
+)
+FPR_MUST_NOT_GATING = _rule(
+    "RG-FPR-005",
+    FP,
+    "Mandatory requirements can be failed while passing",
+    "For these requirements, a submission that fails every criterion covering them still "
+    "has enough points to pass, so the rubric treats them as optional.",
+    "Make a criterion for each such requirement gating, or raise the pass threshold.",
+)
+FPR_ZERO_THRESHOLD = _rule(
+    "RG-FPR-006",
+    FP,
+    "Pass threshold is zero",
+    "Every submission passes, including an empty one.",
+    "Set a pass threshold that requires the core behaviour.",
+)
+
+FN = Category.FALSE_NEGATIVE_RISK
+
+FNR_REFERENCE_FAILS = _rule(
+    "RG-FNR-001",
+    FN,
+    "Reference solution fails a criterion",
+    "The reference solution is supposed to be correct. If it fails a criterion, either the "
+    "criterion penalises correct work or the reference is wrong; both mis-grade submissions.",
+    "Check the criterion against the task; fix whichever of the criterion or reference is wrong.",
+)
+FNR_REFERENCE_FAILS_RUBRIC = _rule(
+    "RG-FNR-002",
+    FN,
+    "Reference solution would fail the rubric",
+    "If the reference solution cannot pass, correct submissions cannot be expected to pass either.",
+    "Fix the failing criteria or the threshold until the reference passes.",
+)
+FNR_IMPLEMENTATION_DETAIL = _rule(
+    "RG-FNR-003",
+    FN,
+    "Criterion requires an implementation detail the task does not",
+    "Correct solutions that use a different approach lose points for something the task "
+    "never asked for.",
+    "Assess the behaviour instead of the approach, or state the constraint in the task.",
+)
+FNR_EXACT_WORDING = _rule(
+    "RG-FNR-004",
+    FN,
+    "Exact wording required but not specified by the task",
+    "Requiring exact text the task never gave fails solutions whose output is correct but "
+    "worded differently.",
+    "Give the exact text in the task, or accept any output with the required meaning.",
+)
+FNR_OPTIONAL_REQUIRED = _rule(
+    "RG-FNR-005",
+    FN,
+    "Optional requirement assessed as required",
+    "The task marks this as optional ('may'), but the rubric deducts points (or fails the "
+    "submission) when it is missing.",
+    "Make the criterion a bonus, or make the requirement mandatory in the task.",
+)

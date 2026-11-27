@@ -122,3 +122,44 @@ def matches(pattern: re.Pattern[str], text: str) -> list[str]:
     for m in pattern.finditer(text):
         seen.setdefault(m.group(0).lower(), None)
     return list(seen)
+
+
+# -- superficial success ------------------------------------------------------
+
+_SURFACE = [
+    re.compile(p, re.IGNORECASE)
+    for p in (
+        r"\b(?:compiles?|builds?|runs?|executes?|starts?)\b(?:\s+\w+){0,3}\s+"
+        r"(?:without|with no)\s+(?:errors?|exceptions?|crash\w*|warnings?|failures?)",
+        r"\b(?:compiles?|builds?|runs?|executes?)(?:\s+successfully)?\s*\.?$",
+        r"\bno (?:errors?|exceptions?) (?:are |is )?(?:raised|thrown|printed|shown)\b",
+        r"\b(?:file|module|function|class|method|endpoint|script|directory|folder)\b"
+        r"[^.]{0,40}\b(?:exists?|is (?:defined|present|created|provided|implemented))\b",
+        r"\b(?:includes?|contains?|has|adds?|provides?)\s+(?:a |an )?(?:readme|docstrings?|"
+        r"comments?|type hints?|a tests? file|unit tests|tests)\b",
+        r"\bimports?\s+`?\w+",
+        r"\buses? (?:the )?`?\w+`? (?:library|package|module|framework)\b",
+        r"\breturns? (?:a |an |some )?(?:value|result|response|output)\s*\.?$",
+        r"\b(?:prints?|produces?|generates?) (?:some |any )?output\b",
+    )
+]
+TESTS_PASS = re.compile(
+    r"\b(?:all\s+)?(?:the\s+)?(?:unit\s+)?tests?(?:\s+suite)?\s+pass(?:es)?\b", re.IGNORECASE
+)
+_BEHAVIOUR = re.compile(
+    r"\b(?:returns?|outputs?|produces?|responds?|yields?|equals?|becomes?|rejects?|raises?)\b"
+    r"[^.]*?(?:`[^`]+`|\"[^\"]+\"|\d)",
+    re.IGNORECASE,
+)
+
+
+def surface_evidence(c: Criterion, *, tests_protected: bool) -> list[str]:
+    """Surface-level checks a non-working solution could satisfy. Empty if the criterion
+    also pins down observable behaviour (an expected value for some input)."""
+    text = criterion_text(c)
+    if _BEHAVIOUR.search(text):
+        return []
+    found = [m.group(0) for p in _SURFACE for m in p.finditer(text)]
+    if (m := TESTS_PASS.search(text)) and not (tests_protected and c.verification.tests):
+        found.append(m.group(0))
+    return found

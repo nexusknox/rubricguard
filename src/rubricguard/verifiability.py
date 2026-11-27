@@ -8,7 +8,7 @@ from enum import StrEnum
 from pydantic import BaseModel, ConfigDict
 
 from rubricguard.bundle import Criterion, CriterionKind, TestSuite, VerificationMethod
-from rubricguard.signals import anchors
+from rubricguard.signals import anchors, surface_evidence
 
 
 class Verifiability(StrEnum):
@@ -61,6 +61,9 @@ def profile_criteria(criteria: list[Criterion], tests: TestSuite | None) -> list
             gating=c.gating,
             verifiability=classify(c, tests),
             anchors=anchors(c),
+            superficial=bool(
+                surface_evidence(c, tests_protected=tests is not None and tests.protected)
+            ),
         )
         for c in criteria
     ]

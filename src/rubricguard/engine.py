@@ -10,7 +10,14 @@ from rubricguard.catalog import RULES
 from rubricguard.context import AuditContext
 from rubricguard.findings import AuditReport, Finding, FindingSource, Severity, verdict_for
 from rubricguard.junit import TestResults
-from rubricguard.rules import alignment, ambiguity, contradiction, structure, verifiability
+from rubricguard.rules import (
+    alignment,
+    ambiguity,
+    contradiction,
+    risk,
+    structure,
+    verifiability,
+)
 from rubricguard.verifiability import profile_criteria
 
 Check = Callable[[AuditContext], Iterable[Finding]]
@@ -21,6 +28,7 @@ CHECKS: tuple[Check, ...] = (
     ambiguity.check,
     contradiction.check,
     verifiability.check,
+    risk.check,
 )
 
 
