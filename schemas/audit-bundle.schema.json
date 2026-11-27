@@ -375,7 +375,7 @@
       "default": null
     },
     "rubric": {
-      "anyOf": [
+      "oneOf": [
         {
           "$ref": "#/$defs/Rubric"
         },

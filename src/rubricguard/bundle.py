@@ -11,9 +11,17 @@ from __future__ import annotations
 
 from collections import Counter
 from enum import StrEnum
-from typing import Annotated, Literal
+from typing import Annotated, Any, ClassVar, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Discriminator,
+    Field,
+    StringConstraints,
+    Tag,
+    model_validator,
+)
 
 Identifier = Annotated[
     str,
@@ -131,12 +139,14 @@ class RubricRef(StrictModel):
 
 
 class TestCase(StrictModel):
+    __test__: ClassVar[bool] = False  # not a pytest test class
     id: TestId
     description: Text | None = None
     covers: list[Identifier] = Field(default_factory=list)
 
 
 class TestSuite(StrictModel):
+    __test__: ClassVar[bool] = False
     protected: bool = Field(
         default=False,
         description="True if the solver cannot see or modify these tests (hidden or locked). "
@@ -189,12 +199,21 @@ def _check_id_namespaces(task: Task, rubric: Rubric) -> None:
         )
 
 
+def _rubric_form(value: Any) -> str:
+    if isinstance(value, RubricRef) or (isinstance(value, dict) and "markdown" in value):
+        return "file"
+    return "inline"
+
+
 class BundleDocument(_BundleBase):
     """The on-disk format. ``rubric`` may be inline or a reference to a Markdown file."""
 
     model_config = ConfigDict(title="RubricGuard audit bundle")
 
-    rubric: Rubric | RubricRef
+    rubric: Annotated[
+        Annotated[Rubric, Tag("inline")] | Annotated[RubricRef, Tag("file")],
+        Discriminator(_rubric_form),
+    ]
 
     @model_validator(mode="after")
     def _namespaces(self) -> BundleDocument:
