@@ -4,7 +4,13 @@ import math
 
 import pytest
 
-from rubricguard.claims import Interval, differ_in_numbers, numeric_bounds, polarity_terms
+from rubricguard.claims import (
+    Interval,
+    differ_in_numbers,
+    format_quantity,
+    numeric_bounds,
+    polarity_terms,
+)
 
 
 @pytest.mark.parametrize(
@@ -98,3 +104,24 @@ def test_differ_in_numbers() -> None:
     b = frozenset({"return", "500", "invalid"})
     assert differ_in_numbers(a, b)
     assert not differ_in_numbers(a, frozenset({"return", "invalid"}))
+
+
+@pytest.mark.parametrize(
+    ("value", "unit", "shown"),
+    [
+        (5e6, "B", "5 MB"),
+        (1.5e9, "B", "1.5 GB"),
+        (512, "B", "512 B"),
+        (2000, "ms", "2000 ms"),
+        (50, "%", "50%"),
+        (3, " retries", "3 retries"),
+    ],
+)
+def test_quantities_are_readable(value: float, unit: str, shown: str) -> None:
+    # Regression: sizes were shown as '5e+06B'.
+    assert format_quantity(value, unit) == shown
+
+
+def test_interval_description() -> None:
+    assert Interval(hi=5e6, hi_incl=True).describe("B") == "<= 5 MB"
+    assert Interval(lo=1, hi=3).describe(" retries") == "> 1 retries and < 3 retries"

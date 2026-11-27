@@ -50,8 +50,8 @@ def test_criteria_with_incompatible_limits() -> None:
     )
     assert finding.rule_id == "RG-CON-001"
     assert finding.locations == ("criterion:C1", "criterion:C2")
-    assert "<= 200ms" in finding.message
-    assert ">= 500ms" in finding.message
+    assert "<= 200 ms" in finding.message
+    assert ">= 500 ms" in finding.message
 
 
 def test_criterion_limit_conflicting_with_task() -> None:

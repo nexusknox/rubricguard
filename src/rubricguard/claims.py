@@ -152,13 +152,28 @@ class Interval:
 
     def describe(self, unit: str) -> str:
         if self.lo == self.hi:
-            return f"= {self.lo:g}{unit}"
+            return f"= {format_quantity(self.lo, unit)}"
         parts = []
         if self.lo != -math.inf:
-            parts.append(f"{'>=' if self.lo_incl else '>'} {self.lo:g}{unit}")
+            parts.append(f"{'>=' if self.lo_incl else '>'} {format_quantity(self.lo, unit)}")
         if self.hi != math.inf:
-            parts.append(f"{'<=' if self.hi_incl else '<'} {self.hi:g}{unit}")
+            parts.append(f"{'<=' if self.hi_incl else '<'} {format_quantity(self.hi, unit)}")
         return " and ".join(parts)
+
+
+_SIZE_DISPLAY = ((1e9, "GB"), (1e6, "MB"), (1e3, "KB"))
+
+
+def format_quantity(value: float, base_unit: str) -> str:
+    """Values are stored in base units (ms, bytes); show sizes in the largest whole unit."""
+    if base_unit == "B":
+        for factor, name in _SIZE_DISPLAY:
+            if abs(value) >= factor:
+                return f"{value / factor:g} {name}"
+        return f"{value:g} B"
+    if base_unit == "ms":
+        return f"{value:g} ms"
+    return f"{value:g}{base_unit}"
 
 
 @dataclass(frozen=True)
