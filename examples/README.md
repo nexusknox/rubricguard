@@ -9,6 +9,7 @@ Five audit bundles, each built to show one kind of rubric defect (or none). Each
 | `reference-results.xml` | (where present) JUnit XML for the reference solution. |
 | `expected.yaml` | The rules this example must trigger and must not trigger. |
 | `report.md` | The report RubricGuard actually produced for this bundle. |
+| `reviews.yaml`, `review.md` | (incomplete only) Illustrative reviewer decisions and the resulting review status. |
 
 | Example | Scenario | Verdict | Main findings |
 |---|---|---|---|
@@ -37,4 +38,11 @@ Regenerate the reports after changing rules:
 for d in examples/*/; do
   rubricguard audit "$d/bundle.yaml" -o "$d/report.md" --fail-on never
 done
+rubricguard review examples/incomplete/bundle.yaml \
+  --reviews examples/incomplete/reviews.yaml -o examples/incomplete/review.md
 ```
+
+The review example confirms the two missing-coverage errors (so the status is
+`changes_required`), dismisses one warning and accepts another as a risk, each with a
+rationale, and leaves one warning unreviewed. Reviewer names and rationales are
+illustrative.

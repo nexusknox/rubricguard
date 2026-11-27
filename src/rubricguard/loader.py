@@ -19,6 +19,7 @@ from rubricguard.bundle import AuditBundle, BundleDocument, RubricRef
 from rubricguard.errors import InputError, validation_problems
 from rubricguard.junit import TestResults, parse_junit
 from rubricguard.markdown_rubric import parse_markdown_rubric
+from rubricguard.review import ReviewFile
 
 MAX_INPUT_BYTES = 1_000_000
 
@@ -97,3 +98,13 @@ def load_bundle(path: Path) -> LoadedBundle:
         results = parse_junit(_read_text(xml_path), source=str(xml_path))
 
     return LoadedBundle(bundle=bundle, source=path, test_results=results)
+
+
+def load_reviews(path: Path) -> ReviewFile:
+    data = _parse_data(path, _read_text(path))
+    if not isinstance(data, dict):
+        raise InputError(str(path), ["top level must be a mapping"])
+    try:
+        return ReviewFile.model_validate(data)
+    except ValidationError as exc:
+        raise InputError(str(path), validation_problems(exc)) from exc

@@ -42,7 +42,7 @@ class StrictModel(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
 
-def _duplicates(values: list[str]) -> list[str]:
+def duplicates(values: list[str]) -> list[str]:
     return sorted(v for v, n in Counter(values).items() if n > 1)
 
 
@@ -74,7 +74,7 @@ class Task(StrictModel):
 
     @model_validator(mode="after")
     def _unique_requirement_ids(self) -> Task:
-        dupes = _duplicates([r.id for r in self.requirements])
+        dupes = duplicates([r.id for r in self.requirements])
         if dupes:
             raise ValueError(f"duplicate requirement id(s): {', '.join(dupes)}")
         return self
@@ -123,7 +123,7 @@ class Rubric(StrictModel):
 
     @model_validator(mode="after")
     def _unique_criterion_ids(self) -> Rubric:
-        dupes = _duplicates([c.id for c in self.criteria])
+        dupes = duplicates([c.id for c in self.criteria])
         if dupes:
             raise ValueError(f"duplicate criterion id(s): {', '.join(dupes)}")
         return self
@@ -156,7 +156,7 @@ class TestSuite(StrictModel):
 
     @model_validator(mode="after")
     def _unique_test_ids(self) -> TestSuite:
-        dupes = _duplicates([t.id for t in self.inventory])
+        dupes = duplicates([t.id for t in self.inventory])
         if dupes:
             raise ValueError(f"duplicate test id(s): {', '.join(dupes)}")
         return self

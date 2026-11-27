@@ -1,0 +1,22 @@
+# An illustrative review of report.md. Fingerprints come from that report.
+version: 1
+decisions:
+  - fingerprint: 9610fd563b73c6cf
+    rule_id: RG-ALN-001
+    decision: confirmed
+    reviewer: reviewer-a
+    rationale: Expired tokens must be rejected; add a criterion with a frozen clock.
+  - fingerprint: 45d69994509bf0a7
+    rule_id: RG-ALN-001
+    decision: confirmed
+    reviewer: reviewer-a
+  - fingerprint: d5c0431057c31fd5
+    rule_id: RG-VER-004
+    decision: dismissed
+    reviewer: reviewer-b
+    rationale: Graders inspect the captured outbox; receiving the email is observable.
+  - fingerprint: 798223a970e81eb3
+    rule_id: RG-ALN-005
+    decision: accepted_risk
+    reviewer: reviewer-b
+    rationale: Hashed storage is checked in the separate security review, not this rubric.

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from rubricguard.findings import AuditReport, Finding, Severity
+from rubricguard.review import ReviewOutcome
 
 
 def _cell(text: str) -> str:
@@ -90,4 +91,42 @@ def render_markdown(report: AuditReport) -> str:
             out += _finding(n, finding)
         out += [f"- Analyser error: {_cell(e)}" for e in report.advisory_errors]
         out.append("")
+    return "\n".join(out).rstrip() + "\n"
+
+
+def render_review(outcome: ReviewOutcome) -> str:
+    out = [
+        f"# RubricGuard review: `{outcome.rubric_id}` (task `{outcome.task_id}`)",
+        "",
+        f"**Review status: {outcome.status.upper().replace('_', ' ')}**",
+        "",
+        "_Approved means no critical or error finding is confirmed or awaiting a decision. "
+        "Warnings and info findings never block approval but are listed for the record._",
+        "",
+        "| # | Severity | Rule | Where | Decision | Reviewer | Rationale | Fingerprint |",
+        "|---|---|---|---|---|---|---|---|",
+    ]
+    for n, r in enumerate(outcome.findings, start=1):
+        f, d = r.finding, r.decision
+        source = " (advisory)" if f.source == "advisory" else ""
+        out.append(
+            f"| {n} | {f.severity}{source} | {f.rule_id} | {_cell(', '.join(f.locations))} | "
+            f"{d.decision if d else '**unreviewed**'} | {_cell(d.reviewer) if d else '-'} | "
+            f"{_cell(d.rationale or '') if d else '-'} | `{f.fingerprint}` |"
+        )
+    if not outcome.findings:
+        out.append("| - | - | - | - | - | - | No findings | - |")
+    if outcome.problems:
+        out += ["", "## Problems in the review file", ""]
+        out += [f"- {_cell(p)}" for p in outcome.problems]
+    if outcome.stale:
+        out += [
+            "",
+            "## Stale decisions",
+            "",
+            "These decisions refer to findings that no longer occur, usually because the "
+            "rubric changed. They were not applied.",
+            "",
+        ]
+        out += [f"- `{d.fingerprint}` ({d.decision} by {_cell(d.reviewer)})" for d in outcome.stale]
     return "\n".join(out).rstrip() + "\n"

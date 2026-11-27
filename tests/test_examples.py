@@ -10,8 +10,9 @@ import yaml
 
 from rubricguard.engine import audit
 from rubricguard.findings import AuditReport
-from rubricguard.loader import load_bundle
-from rubricguard.render import render_markdown
+from rubricguard.loader import load_bundle, load_reviews
+from rubricguard.render import render_markdown, render_review
+from rubricguard.review import ReviewStatus, apply_reviews
 
 EXAMPLES = Path(__file__).resolve().parents[1] / "examples"
 NAMES = sorted(p.name for p in EXAMPLES.iterdir() if (p / "bundle.yaml").exists())
@@ -52,3 +53,12 @@ def test_committed_report_is_current(name: str) -> None:
     assert committed == render_markdown(_audit(name)), (
         f"examples/{name}/report.md is stale; regenerate it (see examples/README.md)"
     )
+
+
+def test_incomplete_example_review_is_current_and_requires_changes() -> None:
+    folder = EXAMPLES / "incomplete"
+    outcome = apply_reviews(_audit("incomplete"), load_reviews(folder / "reviews.yaml"))
+    assert outcome.status is ReviewStatus.CHANGES_REQUIRED
+    assert outcome.stale == []
+    assert outcome.problems == []
+    assert (folder / "review.md").read_text(encoding="utf-8") == render_review(outcome)
