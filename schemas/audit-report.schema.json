@@ -8,7 +8,8 @@
         "ambiguity",
         "verifiability",
         "false_positive_risk",
-        "false_negative_risk"
+        "false_negative_risk",
+        "advisory"
       ],
       "title": "Category",
       "type": "string"

@@ -47,6 +47,7 @@ class Category(StrEnum):
     VERIFIABILITY = "verifiability"
     FALSE_POSITIVE_RISK = "false_positive_risk"
     FALSE_NEGATIVE_RISK = "false_negative_risk"
+    ADVISORY = "advisory"
 
 
 class FindingSource(StrEnum):

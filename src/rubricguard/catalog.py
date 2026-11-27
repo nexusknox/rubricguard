@@ -417,3 +417,13 @@ FNR_OPTIONAL_REQUIRED = _rule(
     "submission) when it is missing.",
     "Make the criterion a bonus, or make the requirement mandatory in the task.",
 )
+
+
+ADV_NOTE = _rule(
+    "RG-ADV-001",
+    Category.ADVISORY,
+    "Advisory observation (unverified)",
+    "Produced by an optional analyser such as an LLM. It has not been verified by any "
+    "deterministic check and never affects the verdict or review status.",
+    "Treat it as a prompt for human review, not as evidence.",
+)

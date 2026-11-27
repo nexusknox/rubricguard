@@ -5,6 +5,7 @@ from __future__ import annotations
 from collections.abc import Callable, Iterable, Sequence
 
 from rubricguard import __version__
+from rubricguard.advisory import AdvisoryAnalyzer, run_advisors
 from rubricguard.bundle import AuditBundle
 from rubricguard.catalog import RULES
 from rubricguard.context import AuditContext
@@ -51,17 +52,22 @@ def audit(
     test_results: TestResults | None = None,
     *,
     checks: Sequence[Check] = CHECKS,
+    advisors: Sequence[AdvisoryAnalyzer] = (),
 ) -> AuditReport:
     ctx = AuditContext(bundle=bundle, test_results=test_results)
     findings = run_checks(ctx, checks)
     counts = {s: sum(1 for f in findings if f.severity is s) for s in Severity}
+    verdict = verdict_for(findings)  # fixed before any advisory analyser runs
+    advisory, advisory_errors = run_advisors(advisors, bundle, findings)
     return AuditReport(
         tool_version=__version__,
         task_id=bundle.task.id,
         rubric_id=bundle.rubric.id,
-        verdict=verdict_for(findings),
+        verdict=verdict,
         counts=counts,
         findings=findings,
         coverage=ctx.coverage,
         criteria=profile_criteria(ctx.criteria, ctx.bundle.tests),
+        advisory_findings=advisory,
+        advisory_errors=advisory_errors,
     )
