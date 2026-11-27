@@ -2,8 +2,9 @@ from __future__ import annotations
 
 from typing import Any
 
-from helpers import audit_data, rule_ids
 from rubricguard.findings import Severity, Verdict
+
+from helpers import audit_data, rule_ids
 
 
 def _crit(cid: str, points: float, **extra: Any) -> dict[str, Any]:

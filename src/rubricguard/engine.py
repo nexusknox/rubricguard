@@ -10,11 +10,11 @@ from rubricguard.catalog import RULES
 from rubricguard.context import AuditContext
 from rubricguard.findings import AuditReport, Finding, FindingSource, Severity, verdict_for
 from rubricguard.junit import TestResults
-from rubricguard.rules import alignment, structure
+from rubricguard.rules import alignment, ambiguity, structure
 
 Check = Callable[[AuditContext], Iterable[Finding]]
 
-CHECKS: tuple[Check, ...] = (structure.check, alignment.check)
+CHECKS: tuple[Check, ...] = (structure.check, alignment.check, ambiguity.check)
 
 
 def run_checks(ctx: AuditContext, checks: Sequence[Check] = CHECKS) -> list[Finding]:

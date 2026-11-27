@@ -2,8 +2,9 @@ from __future__ import annotations
 
 from typing import Any
 
-from helpers import audit_data, rule_ids
 from rubricguard.findings import Confidence, Severity
+
+from helpers import audit_data, rule_ids
 
 
 def _only(report: Any, rule_id: str) -> Any:

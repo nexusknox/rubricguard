@@ -59,3 +59,7 @@ plugins = ["pydantic.mypy"]
 [tool.coverage.run]
 source = ["rubricguard"]
 branch = true
+
+[tool.ruff.lint.isort]
+known-first-party = ["rubricguard"]
+known-local-folder = ["helpers"]

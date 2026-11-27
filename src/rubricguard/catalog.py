@@ -164,3 +164,41 @@ ALN_WEIGHT_INVERSION = _rule(
     "'must' requirement, so the score rewards polish over correctness.",
     "Weight criteria for mandatory requirements at least as high as optional ones.",
 )
+
+
+AM = Category.AMBIGUITY
+
+AMB_VAGUE = _rule(
+    "RG-AMB-001",
+    AM,
+    "Vague wording with no measurable condition",
+    "Words like 'appropriately' or 'clean' mean different things to different graders, so "
+    "two graders can score the same submission differently, and solvers cannot tell what is "
+    "expected.",
+    "State the observable condition: an input and expected output, a threshold, an error "
+    "code, or a test. Or add a `pass_condition`.",
+)
+AMB_OPEN_LIST = _rule(
+    "RG-AMB-002",
+    AM,
+    "Open-ended list",
+    "'such as' or 'etc.' leaves it unclear which items are required, so one grader may "
+    "require all listed items and another only one.",
+    "List exactly which items are required, and say whether all or any are needed.",
+)
+AMB_AND_OR = _rule(
+    "RG-AMB-003",
+    AM,
+    "'and/or' leaves the requirement undefined",
+    "Graders must decide whether one or both parts are needed, and will decide differently.",
+    "Say 'both X and Y' or 'at least one of X or Y'.",
+)
+AMB_COMPARATIVE = _rule(
+    "RG-AMB-004",
+    AM,
+    "Comparison without a baseline",
+    "'Faster' or 'better' needs something to compare against; without it, any result can be "
+    "argued to pass or fail.",
+    "Name the baseline and the margin, e.g. 'at least 2x faster than the naive version on "
+    "the provided 10k-row input'.",
+)
