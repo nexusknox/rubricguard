@@ -8,6 +8,8 @@ from enum import StrEnum
 
 from pydantic import BaseModel, ConfigDict, Field, computed_field
 
+from rubricguard.coverage import CoverageRow
+
 
 class Severity(StrEnum):
     CRITICAL = "critical"
@@ -97,6 +99,7 @@ class AuditReport(BaseModel):
     verdict: Verdict
     counts: dict[Severity, int]
     findings: list[Finding]
+    coverage: list[CoverageRow] = Field(default_factory=list)
     advisory_findings: list[Finding] = Field(default_factory=list)
     advisory_errors: list[str] = Field(default_factory=list)
 

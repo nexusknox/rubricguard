@@ -111,3 +111,56 @@ STR_TEST_UNKNOWN_REQUIREMENT = _rule(
     "The test inventory claims coverage of a requirement the task does not define.",
     "Fix the requirement id in the test's `covers` list.",
 )
+
+
+A = Category.ALIGNMENT
+
+ALN_UNCOVERED_MUST = _rule(
+    "RG-ALN-001",
+    A,
+    "Mandatory requirement is not assessed",
+    "Nothing in the rubric checks this requirement, so a submission that ignores it can "
+    "still earn full marks. This is the most common way rubrics reward incomplete work.",
+    "Add a criterion that checks the requirement and link it with `covers`.",
+)
+ALN_UNCOVERED_SHOULD = _rule(
+    "RG-ALN-002",
+    A,
+    "Recommended requirement is not assessed",
+    "The task asks for this behaviour but the rubric gives no credit for it, so graders "
+    "and solvers get conflicting signals about whether it matters.",
+    "Add a (possibly low-weight) criterion for it, or downgrade it to 'may' in the task.",
+)
+ALN_ORPHAN_CRITERION = _rule(
+    "RG-ALN-003",
+    A,
+    "Criterion assesses something the task does not ask for",
+    "A solver following the task cannot know about this criterion, so correct solutions "
+    "can lose points for it (a false-negative risk).",
+    "Link the criterion to the requirement it assesses, add that requirement to the task, "
+    "or remove the criterion.",
+)
+ALN_INFERRED_ONLY = _rule(
+    "RG-ALN-004",
+    A,
+    "Coverage is only inferred from wording",
+    "The criterion looks like it assesses this requirement, but the link is a guess from "
+    "shared words. Explicit links make coverage checkable.",
+    "Add the requirement id to the criterion's `covers` list.",
+)
+ALN_UNLISTED_STATEMENT = _rule(
+    "RG-ALN-005",
+    A,
+    "Task states a requirement missing from the requirement list",
+    "The description contains normative wording that does not correspond to any listed "
+    "requirement. Requirements outside the list escape coverage analysis entirely.",
+    "Add it to task.requirements (or task.prohibited) so it can be traced to a criterion.",
+)
+ALN_WEIGHT_INVERSION = _rule(
+    "RG-ALN-006",
+    A,
+    "Optional work outweighs mandatory work",
+    "A criterion for a 'should'/'may' requirement is worth more than a criterion for a "
+    "'must' requirement, so the score rewards polish over correctness.",
+    "Weight criteria for mandatory requirements at least as high as optional ones.",
+)

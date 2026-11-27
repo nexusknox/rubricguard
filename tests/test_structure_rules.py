@@ -7,7 +7,14 @@ from rubricguard.findings import Severity, Verdict
 
 
 def _crit(cid: str, points: float, **extra: Any) -> dict[str, Any]:
-    return {"id": cid, "text": f"Criterion {cid} returns `x`", "points": points, **extra}
+    # Linked to R1 so these structural tests do not also trip alignment rules.
+    return {
+        "id": cid,
+        "text": f"Criterion {cid} returns `x`",
+        "points": points,
+        "covers": ["R1"],
+        **extra,
+    }
 
 
 def test_well_formed_rubric_has_no_structure_findings(bundle_data: dict[str, Any]) -> None:
