@@ -202,3 +202,47 @@ AMB_COMPARATIVE = _rule(
     "Name the baseline and the margin, e.g. 'at least 2x faster than the naive version on "
     "the provided 10k-row input'.",
 )
+
+
+CO = Category.CONTRADICTION
+
+CON_CRITERIA_BOUNDS = _rule(
+    "RG-CON-001",
+    CO,
+    "Criteria set incompatible numeric limits",
+    "No submission can satisfy both criteria, so every submission loses points on one of "
+    "them regardless of quality.",
+    "Decide which limit is intended and make both criteria agree.",
+)
+CON_TASK_BOUNDS = _rule(
+    "RG-CON-002",
+    CO,
+    "Criterion's numeric limit conflicts with the task",
+    "A submission that follows the task fails this criterion, and one that passes the "
+    "criterion violates the task.",
+    "Align the criterion's limit with the task's.",
+)
+CON_CRITERIA_POLARITY = _rule(
+    "RG-CON-003",
+    CO,
+    "Criteria reward and penalise the same behaviour",
+    "One criterion wants the behaviour and another wants its absence, so graders must pick "
+    "which criterion to ignore.",
+    "Remove one of the criteria or narrow them so they describe different behaviours.",
+)
+CON_TASK_POLARITY = _rule(
+    "RG-CON-004",
+    CO,
+    "Criterion opposes the task",
+    "The rubric rewards something the task forbids, or penalises something the task "
+    "requires. Solvers who follow the task are marked down.",
+    "Rewrite the criterion to match the task, or fix the task if the rubric is right.",
+)
+CON_TASK_SELF = _rule(
+    "RG-CON-005",
+    CO,
+    "Task contradicts itself",
+    "Two task statements cannot both hold, so any rubric aligned with one will penalise "
+    "solutions that follow the other.",
+    "Resolve the conflict in the task description before grading against it.",
+)
