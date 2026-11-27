@@ -10,9 +10,8 @@ RubricGuard is a static, rule-based auditor. These are its known limits as of v0
   false-alarm or miss rates in practice.
 - **The examples are illustrative,** and their JUnit files are hand-written fixtures,
   not results of real test runs.
-- **CI has not run yet.** The GitHub Actions workflow exists, but this repository had
-  not been pushed when v0.1.0 was written, so only local results exist (Linux,
-  Python 3.13).
+- **CI covers Linux only.** GitHub Actions runs the suite on Ubuntu with Python 3.11 to
+  3.14. Windows and macOS are not tested in CI.
 
 ## Language and text analysis
 

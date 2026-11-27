@@ -11,9 +11,9 @@ non-working solution can collect.
 Every check that decides the verdict is deterministic and explains itself. Optional LLM
 analysis can add notes but cannot change the verdict.
 
-> Status: v0.1.0, an initial release. Verified locally on Linux with Python 3.13
-> (245 tests). GitHub Actions CI is configured but has not yet run. See
-> [limitations](docs/limitations.md).
+> Status: v0.1.0, an initial release. 245 tests; lint, format and strict type checks pass
+> in GitHub Actions on Ubuntu with Python 3.11, 3.12, 3.13 and 3.14 (first run, on
+> `82c335e`). See [limitations](docs/limitations.md).
 
 ## Why
 
