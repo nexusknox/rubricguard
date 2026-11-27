@@ -117,7 +117,8 @@ def _unpunished_prohibitions(ctx: AuditContext) -> list[Finding]:
                 severity=Severity.WARNING,
                 confidence=MEDIUM,
                 locations=[f"prohibited:{i}"],
-                message=f"The task prohibits {item!r}, but no criterion mentions it.",
+                message=f"The task prohibits {item!r}, but no penalty or absence "
+                "criterion checks for it.",
                 evidence=[item],
             )
         )
