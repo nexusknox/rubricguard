@@ -1,0 +1,415 @@
+{
+  "$defs": {
+    "Criterion": {
+      "additionalProperties": false,
+      "properties": {
+        "covers": {
+          "items": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$",
+            "type": "string"
+          },
+          "title": "Covers",
+          "type": "array"
+        },
+        "gating": {
+          "default": false,
+          "description": "If true, failing this criterion fails the submission regardless of points.",
+          "title": "Gating",
+          "type": "boolean"
+        },
+        "id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/CriterionKind",
+          "default": "required"
+        },
+        "pass_condition": {
+          "anyOf": [
+            {
+              "maxLength": 4000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pass Condition"
+        },
+        "points": {
+          "minimum": 0,
+          "title": "Points",
+          "type": "number"
+        },
+        "text": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "verification": {
+          "$ref": "#/$defs/Verification"
+        }
+      },
+      "required": [
+        "id",
+        "text",
+        "points"
+      ],
+      "title": "Criterion",
+      "type": "object"
+    },
+    "CriterionKind": {
+      "enum": [
+        "required",
+        "bonus",
+        "penalty"
+      ],
+      "title": "CriterionKind",
+      "type": "string"
+    },
+    "Outcome": {
+      "description": "Outcome of a criterion for a solution. For a penalty criterion, ``pass``\nmeans the penalised behaviour did *not* occur.",
+      "enum": [
+        "pass",
+        "fail"
+      ],
+      "title": "Outcome",
+      "type": "string"
+    },
+    "Reference": {
+      "additionalProperties": false,
+      "properties": {
+        "criterion_outcomes": {
+          "description": "Expected outcome of each criterion for the reference solution.",
+          "patternProperties": {
+            "^[A-Za-z][A-Za-z0-9_.-]{0,63}$": {
+              "$ref": "#/$defs/Outcome"
+            }
+          },
+          "title": "Criterion Outcomes",
+          "type": "object"
+        },
+        "expected_behaviour": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Expected Behaviour",
+          "type": "string"
+        },
+        "test_results": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "JUnit XML from running the tests against the reference solution, relative to the bundle file. RubricGuard reads results; it never runs code.",
+          "title": "Test Results"
+        }
+      },
+      "required": [
+        "expected_behaviour"
+      ],
+      "title": "Reference",
+      "type": "object"
+    },
+    "Requirement": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "level": {
+          "$ref": "#/$defs/RequirementLevel",
+          "default": "must"
+        },
+        "text": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "text"
+      ],
+      "title": "Requirement",
+      "type": "object"
+    },
+    "RequirementLevel": {
+      "enum": [
+        "must",
+        "should",
+        "may"
+      ],
+      "title": "RequirementLevel",
+      "type": "string"
+    },
+    "Rubric": {
+      "additionalProperties": false,
+      "properties": {
+        "criteria": {
+          "items": {
+            "$ref": "#/$defs/Criterion"
+          },
+          "minItems": 1,
+          "title": "Criteria",
+          "type": "array"
+        },
+        "id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "pass_threshold": {
+          "minimum": 0,
+          "title": "Pass Threshold",
+          "type": "number"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "maxLength": 4000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        },
+        "total_points": {
+          "exclusiveMinimum": 0,
+          "title": "Total Points",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "total_points",
+        "pass_threshold",
+        "criteria"
+      ],
+      "title": "Rubric",
+      "type": "object"
+    },
+    "RubricRef": {
+      "additionalProperties": false,
+      "description": "Points at a Markdown rubric file, resolved relative to the bundle file.",
+      "properties": {
+        "markdown": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Markdown",
+          "type": "string"
+        }
+      },
+      "required": [
+        "markdown"
+      ],
+      "title": "RubricRef",
+      "type": "object"
+    },
+    "Task": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "prohibited": {
+          "description": "Behaviours a correct solution must not exhibit.",
+          "items": {
+            "maxLength": 4000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Prohibited",
+          "type": "array"
+        },
+        "requirements": {
+          "description": "Explicit requirements. If empty, requirements are extracted from the description heuristically and reported with lower confidence.",
+          "items": {
+            "$ref": "#/$defs/Requirement"
+          },
+          "title": "Requirements",
+          "type": "array"
+        },
+        "title": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "description"
+      ],
+      "title": "Task",
+      "type": "object"
+    },
+    "TestCase": {
+      "additionalProperties": false,
+      "properties": {
+        "covers": {
+          "items": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$",
+            "type": "string"
+          },
+          "title": "Covers",
+          "type": "array"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "maxLength": 4000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "id": {
+          "maxLength": 300,
+          "minLength": 1,
+          "pattern": "^\\S+$",
+          "title": "Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "TestCase",
+      "type": "object"
+    },
+    "TestSuite": {
+      "additionalProperties": false,
+      "properties": {
+        "inventory": {
+          "items": {
+            "$ref": "#/$defs/TestCase"
+          },
+          "title": "Inventory",
+          "type": "array"
+        },
+        "protected": {
+          "default": false,
+          "description": "True if the solver cannot see or modify these tests (hidden or locked). Unprotected tests can be edited or deleted, so 'tests pass' proves little.",
+          "title": "Protected",
+          "type": "boolean"
+        }
+      },
+      "title": "TestSuite",
+      "type": "object"
+    },
+    "Verification": {
+      "additionalProperties": false,
+      "properties": {
+        "method": {
+          "$ref": "#/$defs/VerificationMethod",
+          "default": "manual"
+        },
+        "tests": {
+          "items": {
+            "maxLength": 300,
+            "minLength": 1,
+            "pattern": "^\\S+$",
+            "type": "string"
+          },
+          "title": "Tests",
+          "type": "array"
+        }
+      },
+      "title": "Verification",
+      "type": "object"
+    },
+    "VerificationMethod": {
+      "enum": [
+        "automated",
+        "manual",
+        "hybrid"
+      ],
+      "title": "VerificationMethod",
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "The on-disk format. ``rubric`` may be inline or a reference to a Markdown file.",
+  "properties": {
+    "reference": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Reference"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "rubric": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Rubric"
+        },
+        {
+          "$ref": "#/$defs/RubricRef"
+        }
+      ],
+      "title": "Rubric"
+    },
+    "task": {
+      "$ref": "#/$defs/Task"
+    },
+    "tests": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/TestSuite"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "version": {
+      "const": 1,
+      "default": 1,
+      "title": "Version",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "task",
+    "rubric"
+  ],
+  "title": "RubricGuard audit bundle",
+  "type": "object"
+}
