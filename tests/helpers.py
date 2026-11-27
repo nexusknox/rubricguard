@@ -14,5 +14,6 @@ def audit_data(data: dict[str, Any]) -> AuditReport:
     return audit(AuditBundle.model_validate(data))
 
 
-def rule_ids(report: AuditReport) -> list[str]:
-    return [f.rule_id for f in report.findings]
+def rule_ids(report: AuditReport, prefix: str = "") -> list[str]:
+    """Rule ids in report order, optionally limited to one family such as 'RG-ALN'."""
+    return [f.rule_id for f in report.findings if f.rule_id.startswith(prefix)]

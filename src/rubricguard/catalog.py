@@ -246,3 +246,79 @@ CON_TASK_SELF = _rule(
     "solutions that follow the other.",
     "Resolve the conflict in the task description before grading against it.",
 )
+
+
+V = Category.VERIFIABILITY
+
+VER_NO_TESTS = _rule(
+    "RG-VER-001",
+    V,
+    "Automated criterion has no tests",
+    "The criterion claims automated verification but names no test, so in practice someone "
+    "will grade it by hand, without the rubric saying how.",
+    "List the tests that decide this criterion, or change its method to manual and add a "
+    "pass_condition.",
+)
+VER_UNKNOWN_TEST = _rule(
+    "RG-VER-002",
+    V,
+    "Criterion relies on a test that does not exist",
+    "The test named by the criterion is not in the test inventory, so the criterion cannot be "
+    "decided as written (often a renamed or deleted test).",
+    "Fix the test id, or add the test to tests.inventory.",
+)
+VER_NO_INVENTORY = _rule(
+    "RG-VER-003",
+    V,
+    "Test references cannot be checked",
+    "Criteria name tests but the bundle has no test inventory, so RubricGuard cannot confirm "
+    "those tests exist.",
+    "Add a tests.inventory listing the tests.",
+)
+VER_HEAVY_JUDGMENT = _rule(
+    "RG-VER-004",
+    V,
+    "Heavy criterion depends on grader judgement",
+    "A gating or high-weight criterion with no test and no concrete condition is where "
+    "graders disagree most, and where that disagreement changes pass/fail outcomes.",
+    "Back it with a test, or state an observable pass condition.",
+)
+VER_JUDGMENT_SHARE = _rule(
+    "RG-VER-005",
+    V,
+    "Most points depend on grader judgement",
+    "When most of the score comes from judgement-only criteria, two graders can reach "
+    "different verdicts on the same submission.",
+    "Convert the largest judgement criteria into checkable conditions or tests.",
+)
+VER_METHOD_MISMATCH = _rule(
+    "RG-VER-006",
+    V,
+    "Tests listed on a manual criterion",
+    "The criterion names tests but its method is manual, so it is unclear whether the tests "
+    "or the grader decide it.",
+    "Set verification.method to automated or hybrid.",
+)
+VER_NOT_IN_RESULTS = _rule(
+    "RG-VER-007",
+    V,
+    "Reference results do not include a linked test",
+    "The reference run does not report this test, so there is no evidence the reference "
+    "solution passes the criterion that depends on it.",
+    "Re-run the test suite against the reference and include every linked test.",
+)
+VER_SKIPPED = _rule(
+    "RG-VER-008",
+    V,
+    "Linked test was skipped in the reference run",
+    "A skipped test proves nothing about the reference solution, and may also be skipped "
+    "when grading submissions.",
+    "Make the test run unconditionally in the grading environment.",
+)
+VER_UNUSED_TEST = _rule(
+    "RG-VER-009",
+    V,
+    "Test is not used by any criterion",
+    "The test runs but no criterion depends on it, so its result cannot affect the grade.",
+    "Link it from the criterion it checks, or remove it from the inventory.",
+)

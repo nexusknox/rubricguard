@@ -37,7 +37,7 @@ def test_dangling_coverage_link(bundle_data: dict[str, Any]) -> None:
 
 def test_test_inventory_link_to_unknown_requirement(bundle_data: dict[str, Any]) -> None:
     bundle_data["tests"] = {"inventory": [{"id": "t1", "covers": ["R1", "R7"]}]}
-    assert rule_ids(audit_data(bundle_data)) == ["RG-STR-007"]
+    assert rule_ids(audit_data(bundle_data), "RG-STR") == ["RG-STR-007"]
 
 
 def test_points_must_sum_to_total(bundle_data: dict[str, Any]) -> None:

@@ -58,7 +58,7 @@ def test_wording_inference_and_its_limits(bundle_data: dict[str, Any]) -> None:
     rubric["criteria"][0] = {"id": "C1", "text": "Lowercases every title", "points": 5}
     report = audit_data(bundle_data)
     assert report.coverage[0].inferred == ["C1"]
-    assert rule_ids(report) == ["RG-ALN-004"]  # covered, but only by inference
+    assert rule_ids(report, "RG-ALN") == ["RG-ALN-004"]  # covered, but only by inference
 
     # A criterion with explicit links is never inferred to cover anything else.
     rubric["criteria"][0]["covers"] = ["R2"]
